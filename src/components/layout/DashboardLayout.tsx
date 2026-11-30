@@ -107,7 +107,7 @@ export default function DashboardLayout() {
               className={`w-full flex items-center rounded-xl hover:bg-gray-50 transition-colors focus:outline-none ${isCollapsed ? 'justify-center p-2' : 'p-2 space-x-3'}`}
             >
               <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold overflow-hidden border-2 border-transparent hover:border-primary transition-all flex-shrink-0">
-                 <img src={user?.avatar_url || "/src/assets/ai_avatar_3d.png"} alt="Profile" className={`w-full h-full object-cover ${!user?.avatar_url ? 'scale-150' : ''}`} />
+                 <img src={user?.avatar_url || "/assets/ai_avatar_3d.png"} alt="Profile" className={`w-full h-full object-cover ${!user?.avatar_url ? 'scale-150' : ''}`} />
               </div>
               {!isCollapsed && (
                 <div className="flex-1 min-w-0 text-left">

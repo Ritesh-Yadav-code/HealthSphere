@@ -257,7 +257,7 @@ export default function Medication() {
 
                       <div className="flex items-center space-x-6">
                         <div className={`w-20 h-20 rounded-[20px] flex items-center justify-center relative flex-shrink-0 transition-colors ${item.isTaken ? 'bg-emerald-50' : 'bg-slate-50'}`}>
-                          <img src="/src/assets/capsule_3d.png" alt="Pill" className={`w-24 h-24 object-contain transition-transform duration-500 ${item.isTaken ? 'grayscale opacity-50' : 'drop-shadow-xl group-hover:scale-110'}`} />
+                          <img src="/assets/capsule_3d.png" alt="Pill" className={`w-24 h-24 object-contain transition-transform duration-500 ${item.isTaken ? 'grayscale opacity-50' : 'drop-shadow-xl group-hover:scale-110'}`} />
                         </div>
                         <div>
                           <h4 className={`text-xl font-bold pr-16 sm:pr-0 ${item.isTaken ? 'text-slate-400 line-through' : 'text-slate-900'}`}>{item.med.name} {item.med.frequency > 1 && <span className="text-sm font-medium text-slate-400 ml-2 capitalize">({item.slot})</span>}</h4>

@@ -17,7 +17,7 @@ export default function Profile() {
   const [dateOfBirth, setDateOfBirth] = useState('');
   const [gender, setGender] = useState('Male');
   const [bloodGroup, setBloodGroup] = useState('O+');
-  const [avatarUrl, setAvatarUrl] = useState('/src/assets/ai_avatar_3d.png');
+  const [avatarUrl, setAvatarUrl] = useState('/assets/ai_avatar_3d.png');
   const [height, setHeight] = useState('');
   const [weight, setWeight] = useState('');
   const [allergies, setAllergies] = useState('');

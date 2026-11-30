@@ -8,7 +8,7 @@ export const fetchTopDoctors = async (): Promise<any[]> => {
       reviews: 128, 
       distance: '2.5 mi', 
       nextAvailable: 'Today, 2:00 PM',
-      image: '/src/assets/doctor_3d.png',
+      image: '/assets/doctor_3d.png',
       hospital: 'San Francisco General Hospital',
       address: '1001 Potrero Ave, San Francisco, CA 94110',
       phone: '(415) 206-8000',

@@ -464,7 +464,7 @@ export default function Dashboard() {
                  <div className="flex justify-between items-start mb-6">
                    <div className="flex items-center space-x-3">
                      <div className="relative w-12 h-12 rounded-[16px] overflow-hidden border border-white/20 bg-white/10 shadow-[0_0_15px_rgba(255,255,255,0.1)]">
-                       <img src="/src/assets/ai_avatar_3d.png" alt="AI Avatar" className="w-full h-full object-cover scale-125" />
+                       <img src="/assets/ai_avatar_3d.png" alt="AI Avatar" className="w-full h-full object-cover scale-125" />
                      </div>
                      <div>
                        <span className="text-[10px] font-bold text-slate-300 tracking-wide uppercase flex items-center">

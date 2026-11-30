@@ -130,7 +130,17 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const signUp = async (credentials: any) => {
-    return supabase.auth.signUp(credentials);
+    const origin = typeof window !== 'undefined' && window.location.origin 
+      ? window.location.origin 
+      : 'https://healthsphere-neon.vercel.app';
+    const mergedOptions = {
+      emailRedirectTo: `${origin}/dashboard`,
+      ...(credentials.options || {})
+    };
+    return supabase.auth.signUp({
+      ...credentials,
+      options: mergedOptions
+    });
   };
 
   const signOut = async () => {
