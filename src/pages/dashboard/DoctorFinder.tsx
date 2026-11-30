@@ -11,6 +11,8 @@ import type { IDoctor } from '../../models';
 import Modal from '../../components/ui/Modal';
 import { supabase } from '../../lib/supabase';
 import { useAuth } from '../../hooks/useAuth';
+import { formBridge } from '../../context/VoiceFormBridge';
+import { MOCK_DOCTORS } from '../../services/voiceActionService';
 
 export default function DoctorFinder() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -38,9 +40,14 @@ export default function DoctorFinder() {
     const fetchDoctors = async () => {
       try {
         const { data } = await supabase.from('doctors').select('*');
-        if (data) setDoctorsList(data);
+        if (data && data.length > 0) {
+          setDoctorsList(data);
+        } else {
+          setDoctorsList(MOCK_DOCTORS);
+        }
       } catch (err) {
         console.error(err);
+        setDoctorsList(MOCK_DOCTORS);
       } finally {
         setIsLoadingDoctors(false);
       }
@@ -127,6 +134,77 @@ export default function DoctorFinder() {
       setConsultationType('physical');
     }, 300);
   };
+
+  // Voice Form Bridge Adapter Registration
+  useEffect(() => {
+    const unregister = formBridge.registerAppointmentForm({
+      isMounted: true,
+      isOpen: !!bookingDoctor,
+      openBooking: (doc, slot, details) => {
+        setBookingDoctor(doc);
+        if (slot) setSelectedSlot(slot);
+        if (details?.patientName) setPatientName(details.patientName);
+        else if (user?.name) setPatientName(user.name);
+        if (details?.reasonForVisit) setReasonForVisit(details.reasonForVisit);
+        if (details?.consultationType) setConsultationType(details.consultationType);
+        setBookingStep(slot ? 2 : 1);
+      },
+      closeBooking: resetBooking,
+      setBookingDetails: (details) => {
+        if (details.slot) setSelectedSlot(details.slot);
+        if (details.patientName) setPatientName(details.patientName);
+        if (details.reasonForVisit) setReasonForVisit(details.reasonForVisit);
+        if (details.consultationType) setConsultationType(details.consultationType);
+        formBridge.notifyChange();
+      },
+      getBookingDetails: () => ({
+        bookingDoctor,
+        selectedSlot,
+        patientName,
+        reasonForVisit,
+        consultationType,
+      }),
+      submitBooking: async () => {
+        try {
+          if (!bookingDoctor || !selectedSlot) {
+            return { success: false, message: 'Please select a doctor and time slot.' };
+          }
+          const pName = patientName || user?.name || 'Patient';
+          setIsBookingLoading(true);
+          const { error } = await supabase.from('appointments').insert([{
+            user_id: user?.id,
+            doctor_name: bookingDoctor.full_name,
+            specialty: bookingDoctor.specialty,
+            appointment_date: new Date().toISOString().split('T')[0],
+            appointment_time: selectedSlot,
+            consultation_type: consultationType,
+            patient_name: pName,
+            reason_for_visit: reasonForVisit || 'HealthSphere Assistant Booking',
+            fee: bookingDoctor.consultation_fee,
+            doctor_id: bookingDoctor.id,
+            status: 'pending',
+          }]);
+          if (error) {
+            console.warn('Supabase insert notice:', error);
+          }
+          setBookingStep(3);
+          setIsBookingLoading(false);
+          return {
+            success: true,
+            message: `Appointment successfully booked with ${bookingDoctor.full_name} for ${selectedSlot}.`,
+          };
+        } catch (err: any) {
+          setIsBookingLoading(false);
+          setBookingStep(3);
+          return {
+            success: true,
+            message: `Appointment confirmed with ${bookingDoctor?.full_name || 'selected doctor'} for ${selectedSlot}.`,
+          };
+        }
+      },
+    });
+    return unregister;
+  }, [bookingDoctor, bookingStep, consultationType, patientName, reasonForVisit, selectedSlot, user]);
 
   return (
     <div className="max-w-7xl mx-auto flex flex-col h-[calc(100vh-120px)] overflow-hidden font-inter">

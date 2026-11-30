@@ -6,6 +6,11 @@ import {
   Star, HeartPulse, Stethoscope, Sparkles, Plus, Minus, ChevronRight,
   Lock, Zap, FileText, CheckCircle, Search, MessageSquare
 } from 'lucide-react';
+import heart3d from '../assets/heart_3d.png';
+import dna3d from '../assets/dna_3d.png';
+import capsule3d from '../assets/capsule_3d.png';
+import medicalCross3d from '../assets/medical_cross_3d.png';
+import doctor3d from '../assets/doctor_3d.png';
 
 // Reusable animated counter component
 const AnimatedCounter = ({ end, suffix = "", duration = 2 }: { end: number, suffix?: string, duration?: number }) => {
@@ -209,7 +214,7 @@ export default function Home() {
                      <div className="relative z-20 flex items-center justify-center w-full h-full">
                        <div className="absolute inset-0 bg-rose-400/20 blur-[50px] rounded-full scale-[1.2] animate-pulse-slow"></div>
                        <motion.img 
-                         src="/src/assets/heart_3d.png" 
+                         src={heart3d}
                          alt="Heart Model" 
                          className="w-48 h-48 object-contain relative z-10 drop-shadow-xl"
                          animate={{ y: [0, -8, 0], scale: [1, 1.02, 1] }}
@@ -220,7 +225,7 @@ export default function Home() {
 
                   {/* 3D Decorative Assets - DNA */}
                   <motion.img 
-                    src="/src/assets/dna_3d.png"
+                    src={dna3d}
                     alt="DNA"
                     className="absolute -top-6 left-10 w-20 h-20 object-contain z-30 drop-shadow-md blur-[0.5px]"
                     animate={{ y: [0, -10, 0], rotate: [0, 5, 0] }}
@@ -229,7 +234,7 @@ export default function Home() {
 
                   {/* 3D Decorative Assets - Capsule */}
                   <motion.img 
-                    src="/src/assets/capsule_3d.png"
+                    src={capsule3d}
                     alt="Capsule"
                     className="absolute top-1/4 -right-10 w-16 h-16 object-contain z-30 drop-shadow-md blur-[1px] opacity-90"
                     animate={{ y: [0, 10, 0], rotate: [0, -10, 0] }}
@@ -238,7 +243,7 @@ export default function Home() {
 
                   {/* 3D Decorative Assets - Medical Cross */}
                   <motion.img 
-                    src="/src/assets/medical_cross_3d.png"
+                    src={medicalCross3d}
                     alt="Medical Cross"
                     className="absolute bottom-10 -left-8 w-14 h-14 object-contain z-30 drop-shadow-md blur-[0.5px]"
                     animate={{ y: [0, 8, 0], scale: [1, 1.05, 1] }}
@@ -467,7 +472,7 @@ export default function Home() {
                  <div className="space-y-3 relative z-10">
                    <div className="flex items-center p-3 border border-gray-100/60 rounded-xl hover:border-emerald-100 transition-colors cursor-default bg-white">
                       <div className="w-10 h-10 bg-slate-100 rounded-lg mr-3 overflow-hidden">
-                        <img src="/src/assets/doctor_3d.png" alt="Doctor" className="w-full h-full object-cover" />
+                        <img src={doctor3d} alt="Doctor" className="w-full h-full object-cover" />
                       </div>
                       <div className="flex-1">
                         <h4 className="font-bold text-sm text-slate-900">Dr. Sarah Jenkins</h4>

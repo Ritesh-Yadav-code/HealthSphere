@@ -28,30 +28,44 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     // Initial session fetch
     const fetchSession = async () => {
       setIsLoading(true);
-      const { data: { session } } = await supabase.auth.getSession();
-      
-      if (session) {
-        // Fetch profile
-        const { data: profile } = await supabase
-          .from('profiles')
-          .select('full_name, email, avatar_url')
-          .eq('id', session.user.id)
-          .single();
-          
-        setUser({
-          id: session.user.id,
-          name: profile?.full_name || session.user.email?.split('@')[0] || 'User',
-          email: session.user.email || '',
-          avatar_url: profile?.avatar_url || ''
-        });
-        setSession(session);
-        setIsAuthenticated(true);
-      } else {
+      try {
+        const { data: { session } } = await supabase.auth.getSession();
+        
+        if (session) {
+          // Fetch profile safely
+          let profile = null;
+          try {
+            const { data } = await supabase
+              .from('profiles')
+              .select('full_name, email, avatar_url')
+              .eq('id', session.user.id)
+              .single();
+            profile = data;
+          } catch {
+            // Offline fallback
+          }
+            
+          setUser({
+            id: session.user.id,
+            name: profile?.full_name || session.user.email?.split('@')[0] || 'User',
+            email: session.user.email || '',
+            avatar_url: profile?.avatar_url || ''
+          });
+          setSession(session);
+          setIsAuthenticated(true);
+        } else {
+          setSession(null);
+          setUser(null);
+          setIsAuthenticated(false);
+        }
+      } catch (err) {
+        console.error('Session fetch error:', err);
         setSession(null);
         setUser(null);
         setIsAuthenticated(false);
+      } finally {
+        setIsLoading(false);
       }
-      setIsLoading(false);
     };
 
     fetchSession();
@@ -59,11 +73,17 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     // Listen for auth changes
     const { data: { subscription } } = supabase.auth.onAuthStateChange(async (_event, newSession) => {
       if (newSession) {
-        const { data: profile } = await supabase
-          .from('profiles')
-          .select('full_name, email, avatar_url')
-          .eq('id', newSession.user.id)
-          .single();
+        let profile = null;
+        try {
+          const { data } = await supabase
+            .from('profiles')
+            .select('full_name, email, avatar_url')
+            .eq('id', newSession.user.id)
+            .single();
+          profile = data;
+        } catch {
+          // Offline fallback
+        }
           
         setUser({
           id: newSession.user.id,

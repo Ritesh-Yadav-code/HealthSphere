@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Home from './pages/Home';
@@ -20,6 +20,7 @@ import DoctorFinder from './pages/dashboard/DoctorFinder';
 import Profile from './pages/dashboard/Profile';
 import Settings from './pages/dashboard/Settings';
 import BodyExplorer from './pages/dashboard/BodyExplorer';
+import VoiceHealth from './pages/dashboard/VoiceHealth';
 
 const NotFound404 = () => <div className="flex flex-col items-center justify-center h-[calc(100vh-200px)] text-center space-y-4"><h1 className="text-6xl font-bold text-slate-800">404</h1><p className="text-gray-500">Page not found.</p></div>;
 
@@ -107,8 +108,10 @@ function App() {
           <Route path="medication" element={<Medication />} />
           <Route path="doctors" element={<DoctorFinder />} />
           <Route path="reports" element={<MedicalReports />} />
+          <Route path="voice" element={<VoiceHealth />} />
 
           <Route path="ai" element={<AiAssistant />} />
+          <Route path="ai-assistant" element={<AiAssistant />} />
           <Route path="profile" element={<Profile />} />
           <Route path="settings" element={<Settings />} />
         </Route>

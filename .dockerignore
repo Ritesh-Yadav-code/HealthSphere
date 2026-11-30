@@ -1,0 +1,14 @@
+node_modules
+dist
+dist-ssr
+.git
+.env
+.env.*
+!.env.example
+docs
+scratch
+*.log
+npm-debug.log*
+.oxlintrc.json
+browser_logs.txt
+test_models.js

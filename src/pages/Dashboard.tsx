@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
+  Mic, ArrowRight, 
   Activity, Heart, Thermometer, Wind, Droplets, 
   Moon, X, AlertCircle, Sparkles, UploadCloud, 
   Search, Flame, Scale, Footprints, Weight,
@@ -33,12 +34,12 @@ const metrics = [
   { id: 'hr', title: 'Heart Rate', value: '72', unit: 'bpm', icon: Heart, iconColor: 'text-rose-500', iconBg: 'bg-rose-100/50', border: 'border-rose-100', shadow: 'shadow-rose-500/20', trend: '+2%', status: 'Normal', desc: 'Resting heart rate optimal.' },
   { id: 'bp', title: 'Blood Pressure', value: '120/80', unit: 'mmHg', icon: Activity, iconColor: 'text-blue-500', iconBg: 'bg-blue-100/50', border: 'border-blue-100', shadow: 'shadow-blue-500/20', trend: 'Stable', status: 'Optimal', desc: 'Blood pressure is perfectly stable.' },
   { id: 'o2', title: 'Oxygen Level', value: '98', unit: '%', icon: Wind, iconColor: 'text-teal-500', iconBg: 'bg-teal-100/50', border: 'border-teal-100', shadow: 'shadow-teal-500/20', trend: '+1%', status: 'Excellent', desc: 'SpO2 levels indicate excellent respiratory function.' },
-  { id: 'temp', title: 'Body Temp', value: '36.6', unit: '°C', icon: Thermometer, iconColor: 'text-amber-500', iconBg: 'bg-amber-100/50', border: 'border-amber-100', shadow: 'shadow-amber-500/20', trend: '-0.2°', status: 'Normal', desc: 'Core temperature is normal.' },
+  { id: 'temp', title: 'Body Temp', value: '36.6', unit: 'Â°C', icon: Thermometer, iconColor: 'text-amber-500', iconBg: 'bg-amber-100/50', border: 'border-amber-100', shadow: 'shadow-amber-500/20', trend: '-0.2Â°', status: 'Normal', desc: 'Core temperature is normal.' },
   { id: 'sleep', title: 'Sleep Quality', value: '7.5', unit: 'hrs', icon: Moon, iconColor: 'text-indigo-500', iconBg: 'bg-indigo-100/50', border: 'border-indigo-100', shadow: 'shadow-indigo-500/20', trend: '+15%', status: 'Good', desc: 'Deep sleep increased by 15% last night.' },
   { id: 'steps', title: 'Daily Steps', value: '8,432', unit: 'steps', icon: Footprints, iconColor: 'text-emerald-500', iconBg: 'bg-emerald-100/50', border: 'border-emerald-100', shadow: 'shadow-emerald-500/20', trend: '+12%', status: 'On Track', desc: '1,500 steps away from daily goal.' },
   { id: 'water', title: 'Water Intake', value: '1.8', unit: 'L', icon: Droplets, iconColor: 'text-cyan-500', iconBg: 'bg-cyan-100/50', border: 'border-cyan-100', shadow: 'shadow-cyan-500/20', trend: '-0.2L', status: 'Attention', desc: 'Drink 2 more glasses today.' },
   { id: 'cals', title: 'Calories Burned', value: '2,140', unit: 'kcal', icon: Flame, iconColor: 'text-orange-500', iconBg: 'bg-orange-100/50', border: 'border-orange-100', shadow: 'shadow-orange-500/20', trend: '+5%', status: 'Optimal', desc: 'Active metabolism is burning well.' },
-  { id: 'bmi', title: 'Current BMI', value: '22.4', unit: 'kg/m²', icon: Scale, iconColor: 'text-fuchsia-500', iconBg: 'bg-fuchsia-100/50', border: 'border-fuchsia-100', shadow: 'shadow-fuchsia-500/20', trend: 'Stable', status: 'Healthy', desc: 'BMI is strictly within the healthy target range.' },
+  { id: 'bmi', title: 'Current BMI', value: '22.4', unit: 'kg/mÂ²', icon: Scale, iconColor: 'text-fuchsia-500', iconBg: 'bg-fuchsia-100/50', border: 'border-fuchsia-100', shadow: 'shadow-fuchsia-500/20', trend: 'Stable', status: 'Healthy', desc: 'BMI is strictly within the healthy target range.' },
   { id: 'weight', title: 'Body Weight', value: '71.2', unit: 'kg', icon: Weight, iconColor: 'text-violet-500', iconBg: 'bg-violet-100/50', border: 'border-violet-100', shadow: 'shadow-violet-500/20', trend: '-0.5kg', status: 'Stable', desc: 'Maintaining target weight smoothly.' }
 ];
 
@@ -227,12 +228,12 @@ export default function Dashboard() {
                 <ClockIcon className="w-3.5 h-3.5 mr-2 text-indigo-500" /> {currentTime}
               </span>
               <span className="text-xs font-bold text-slate-600 flex items-center bg-white/80 px-4 py-1.5 rounded-full shadow-sm border border-blue-100/50 backdrop-blur-md">
-                <CloudSun className="w-3.5 h-3.5 mr-2 text-amber-500" /> 22°C Clear
+                <CloudSun className="w-3.5 h-3.5 mr-2 text-amber-500" /> 22Â°C Clear
               </span>
             </div>
             
             <h1 className="text-4xl md:text-5xl font-poppins font-bold text-slate-900 tracking-tight mb-2">
-              {getGreeting()} 👋
+              {getGreeting()} ðŸ‘‹
             </h1>
             <p className="text-slate-500 text-lg font-medium max-w-xl leading-relaxed">
               Welcome to your health intelligence center. Your vitals are optimal and AI analysis is up to date.
@@ -250,6 +251,42 @@ export default function Dashboard() {
                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
              />
           </div>
+        </motion.div>
+
+                {/* HealthSphere Voice Foundation Entry Point */}
+        <motion.div
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.1 }}
+          className="relative bg-gradient-to-r from-blue-600 via-indigo-600 to-primary text-white rounded-[28px] p-6 sm:p-8 shadow-[0_12px_32px_rgba(37,99,235,0.22)] overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6"
+        >
+          <div className="flex items-center gap-5 sm:gap-6 w-full md:w-auto">
+            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/15 backdrop-blur-md flex items-center justify-center flex-shrink-0 border border-white/20 shadow-inner">
+              <Mic className="w-7 h-7 sm:w-8 sm:h-8 text-white" />
+            </div>
+            <div>
+              <div className="flex items-center gap-2 mb-1">
+                <span className="text-xs font-bold uppercase tracking-wider bg-white/20 px-3 py-0.5 rounded-full backdrop-blur-sm text-cyan-200">
+                  HealthSphere Voice
+                </span>
+              </div>
+              <h2 className="text-xl sm:text-2xl font-poppins font-bold tracking-tight text-white">
+                Your health, your language, your voice.
+              </h2>
+              <p className="text-sm sm:text-base text-blue-100/90 font-medium mt-0.5">
+                Speak naturally in Telugu, Hindi, or English for personalized health assistance.
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => navigate('/dashboard/voice')}
+            className="w-full md:w-auto min-h-[48px] px-7 py-3.5 bg-white text-primary font-bold text-base sm:text-lg rounded-2xl shadow-lg shadow-black/10 hover:bg-blue-50 active:scale-[0.98] transition-all flex items-center justify-center gap-2 flex-shrink-0 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
+          >
+            <span>Start Speaking</span>
+            <ArrowRight className="w-5 h-5" />
+          </button>
         </motion.div>
 
         {/* Quick Actions Row */}
@@ -728,7 +765,7 @@ export default function Dashboard() {
                     </div>
                     <div>
                       <h2 className="font-poppins font-bold text-lg text-slate-900">{previewReport.name}</h2>
-                      <p className="text-xs font-semibold text-slate-500">{previewReport.date} • {previewReport.doctor}</p>
+                      <p className="text-xs font-semibold text-slate-500">{previewReport.date} â€¢ {previewReport.doctor}</p>
                     </div>
                   </div>
                   <button onClick={() => setPreviewReport(null)} className="p-2 bg-white border border-gray-200 hover:bg-slate-50 rounded-full transition-colors shadow-sm">

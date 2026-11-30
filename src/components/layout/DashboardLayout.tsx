@@ -1,8 +1,12 @@
 import { useState, useEffect } from 'react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { LayoutDashboard, Activity, FileText, Pill, MessageSquare, Settings, User, LogOut, Bell, Menu, X } from 'lucide-react';
+import { LayoutDashboard, Mic, Activity, FileText, Pill, MessageSquare, Settings, User, LogOut, Bell, Menu, X } from 'lucide-react';
 import { useAuth } from '../../hooks/useAuth';
 import Logo from '../Logo';
+import { VoiceSessionProvider } from '../../context/VoiceSessionContext';
+import GlobalVoiceWidget from '../voice/GlobalVoiceWidget';
+import VoiceOnboardingModal from '../voice/VoiceOnboardingModal';
+import AssistantHeaderControls from '../voice/AssistantHeaderControls';
 
 export default function DashboardLayout() {
   const location = useLocation();
@@ -30,18 +34,20 @@ export default function DashboardLayout() {
     { name: 'Find a Doctor', path: '/dashboard/doctors', icon: Activity },
     { name: 'Medical Reports', path: '/dashboard/reports', icon: FileText },
     { name: 'AI Assistant', path: '/dashboard/ai', icon: MessageSquare },
+    { name: 'HealthSphere Voice', path: '/dashboard/voice', icon: Mic },
   ];
 
   return (
-    <div className="flex min-h-screen bg-[#fafafa] relative overflow-hidden">
-      
-      {/* Mobile Overlay */}
-      {isMobileOpen && (
-        <div 
-          className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-30 lg:hidden transition-opacity"
-          onClick={() => setIsMobileOpen(false)}
-        />
-      )}
+    <VoiceSessionProvider>
+      <div className="flex min-h-screen bg-[#fafafa] relative overflow-hidden">
+        
+        {/* Mobile Overlay */}
+        {isMobileOpen && (
+          <div 
+            className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-30 lg:hidden transition-opacity"
+            onClick={() => setIsMobileOpen(false)}
+          />
+        )}
 
       {/* Sidebar */}
       <aside 
@@ -142,8 +148,8 @@ export default function DashboardLayout() {
           ${isCollapsed ? 'lg:ml-20' : 'lg:ml-[280px]'}
         `}
       >
-        {/* Top Header / Hamburger Bar */}
-        <header className="h-20 flex items-center px-6 lg:px-8 bg-[#fafafa] flex-shrink-0 w-full">
+        {/* Top Header / Hamburger Bar & Assistant Controls */}
+        <header className="h-20 flex items-center justify-between px-6 lg:px-8 bg-[#fafafa] flex-shrink-0 w-full">
           <button 
             onClick={() => {
               if (window.innerWidth < 1024) {
@@ -152,10 +158,13 @@ export default function DashboardLayout() {
                 setIsCollapsed(!isCollapsed);
               }
             }}
-            className="p-2.5 bg-white border border-gray-200 text-slate-600 rounded-xl hover:bg-slate-50 hover:text-primary transition-colors shadow-sm focus:outline-none flex items-center justify-center"
+            className="p-2.5 bg-white border border-gray-200 text-slate-600 rounded-xl hover:bg-slate-50 hover:text-primary transition-colors shadow-sm focus:outline-none flex items-center justify-center flex-shrink-0"
           >
             <Menu className="w-5 h-5" />
           </button>
+
+          {/* Unified Assistant Controls: Mode, Language & Live Mic */}
+          <AssistantHeaderControls />
         </header>
 
         {/* Dynamic Outlet Content */}
@@ -163,6 +172,13 @@ export default function DashboardLayout() {
           <Outlet />
         </div>
       </main>
+
+      {/* Post-Login Language & Preferences Modal */}
+      <VoiceOnboardingModal />
+
+      {/* Floating Global Voice Assistant Widget */}
+      <GlobalVoiceWidget />
     </div>
+  </VoiceSessionProvider>
   );
 }

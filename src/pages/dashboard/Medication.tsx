@@ -5,6 +5,7 @@ import type { IMedication } from '../../models';
 import Modal from '../../components/ui/Modal';
 import { supabase } from '../../lib/supabase';
 import { useAuth } from '../../hooks/useAuth';
+import { formBridge } from '../../context/VoiceFormBridge';
 
 export default function Medication() {
   const { user } = useAuth();
@@ -84,6 +85,35 @@ export default function Medication() {
       setIsSubmitting(false);
     }
   };
+
+  // Voice Form Bridge Adapter Registration
+  useEffect(() => {
+    const unregister = formBridge.registerMedicationForm({
+      isMounted: true,
+      isOpen: isModalOpen,
+      openModal: (initial) => {
+        if (initial) setEditingMed(prev => ({ ...prev, ...initial }));
+        setIsModalOpen(true);
+      },
+      closeModal: () => setIsModalOpen(false),
+      setFormData: (data) => {
+        setEditingMed(prev => ({ ...prev, ...data }));
+        formBridge.notifyChange();
+      },
+      getFormData: () => editingMed,
+      submitForm: async () => {
+        try {
+          const fakeEvent = { preventDefault: () => {} } as React.FormEvent;
+          await handleSave(fakeEvent);
+          return { success: true, message: `Medication ${editingMed.name || ''} successfully saved.` };
+        } catch (err: any) {
+          return { success: false, message: err.message || 'Failed to save medication.' };
+        }
+      },
+      getMedicationsList: () => medicationsList,
+    });
+    return unregister;
+  }, [editingMed, isModalOpen, medicationsList, user]);
 
   const handleDelete = async (id: number) => {
     if (!confirm('Are you sure you want to delete this medication?')) return;
