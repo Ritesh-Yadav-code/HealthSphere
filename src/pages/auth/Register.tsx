@@ -1,10 +1,13 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link, useNavigate } from 'react-router-dom';
-import { Mail, Lock, User, ArrowRight, AlertCircle, Eye, EyeOff, Stethoscope, HeartPulse, Brain } from 'lucide-react';
+import { Mail, Lock, User, ArrowRight, AlertCircle, Eye, EyeOff, Stethoscope, HeartPulse, Brain, CheckCircle2 } from 'lucide-react';
 import { useAuth } from '../../hooks/useAuth';
 import Logo from '../../components/Logo';
 import { supabase } from '../../lib/supabase';
+import heart3d from '../../assets/heart_3d.png';
+import dna3d from '../../assets/dna_3d.png';
+import capsule3d from '../../assets/capsule_3d.png';
 
 export default function Register() {
   const navigate = useNavigate();
@@ -17,6 +20,7 @@ export default function Register() {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
 
   useEffect(() => {
     if (session?.user) {
@@ -28,10 +32,11 @@ export default function Register() {
 
   const handleGoogleSignIn = async () => {
     try {
+      const redirectUrl = `${window.location.origin}/dashboard`;
       const { error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
         options: {
-          redirectTo: window.location.origin + '/dashboard'
+          redirectTo: redirectUrl
         }
       });
       if (error) throw error;
@@ -63,23 +68,43 @@ export default function Register() {
     try {
       setIsSubmitting(true);
       
+      const redirectUrl = `${window.location.origin}/dashboard`;
       const { data, error: signUpError } = await signUp({
         email,
         password,
+        options: {
+          emailRedirectTo: redirectUrl,
+          data: {
+            full_name: name,
+          }
+        }
       });
 
       if (signUpError) throw signUpError;
       
-      if (data.user) {
-        const { error: profileError } = await supabase
-          .from('profiles')
-          .upsert([
-            { id: data.user.id, full_name: name, email }
-          ]);
-          
-        if (profileError) throw profileError;
+      // If user profile can be updated immediately
+      if (data?.session && data?.user) {
+        try {
+          await supabase
+            .from('profiles')
+            .upsert([
+              { id: data.user.id, full_name: name, email }
+            ]);
+        } catch (profileErr) {
+          console.warn('Profile sync postponed:', profileErr);
+        }
+        navigate('/dashboard', { replace: true });
+        return;
+      }
+
+      // If email confirmation is required by Supabase
+      if (data?.user && !data?.session) {
+        setIsSuccess(true);
+        return;
       }
       
+      // Fallback redirect if session exists
+      navigate('/dashboard', { replace: true });
     } catch (err: any) {
       console.error(err);
       setError(err.message || 'An error occurred during registration.');
@@ -127,22 +152,45 @@ export default function Register() {
             <p className="text-slate-400 text-sm font-medium">Join the next generation of AI-powered healthcare assistance.</p>
           </div>
 
-          <form className="space-y-5" onSubmit={handleSubmit}>
-            <AnimatePresence>
-              {error && (
-                <motion.div 
-                  initial={{ opacity: 0, height: 0, marginTop: 0 }} 
-                  animate={{ opacity: 1, height: 'auto', marginTop: 16 }} 
-                  exit={{ opacity: 0, height: 0, marginTop: 0 }}
-                  className="p-3.5 bg-rose-500/10 text-rose-400 rounded-xl text-sm font-medium flex items-center border border-rose-500/20 shadow-[inset_0_0_10px_rgba(244,63,94,0.1)]"
+          {isSuccess ? (
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              className="bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-6 text-center space-y-4 shadow-[0_0_20px_rgba(16,185,129,0.15)]"
+            >
+              <div className="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto border border-emerald-500/40">
+                <CheckCircle2 className="w-8 h-8" />
+              </div>
+              <h2 className="text-xl font-poppins font-bold text-white">Check Your Email</h2>
+              <p className="text-sm text-slate-300 leading-relaxed">
+                We sent a confirmation link to <span className="font-semibold text-cyan-300">{email}</span>. Click the link to activate your HealthSphere account, then sign in.
+              </p>
+              <div className="pt-2">
+                <Link
+                  to="/login"
+                  className="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 text-white font-bold text-sm border border-cyan-400/30 transition-all duration-300 shadow-[0_0_15px_rgba(6,182,212,0.2)]"
                 >
-                  <AlertCircle className="w-5 h-5 mr-2 flex-shrink-0" />
-                  {error}
-                </motion.div>
-              )}
-            </AnimatePresence>
+                  Proceed to Sign In <ArrowRight className="ml-2 w-4 h-4" />
+                </Link>
+              </div>
+            </motion.div>
+          ) : (
+            <form className="space-y-5" onSubmit={handleSubmit}>
+              <AnimatePresence>
+                {error && (
+                  <motion.div 
+                    initial={{ opacity: 0, height: 0, marginTop: 0 }} 
+                    animate={{ opacity: 1, height: 'auto', marginTop: 16 }} 
+                    exit={{ opacity: 0, height: 0, marginTop: 0 }}
+                    className="p-3.5 bg-rose-500/10 text-rose-400 rounded-xl text-sm font-medium flex items-center border border-rose-500/20 shadow-[inset_0_0_10px_rgba(244,63,94,0.1)]"
+                  >
+                    <AlertCircle className="w-5 h-5 mr-2 flex-shrink-0" />
+                    {error}
+                  </motion.div>
+                )}
+              </AnimatePresence>
 
-            <div className="space-y-4">
+              <div className="space-y-4">
               <div>
                 <label className="block text-[13px] font-semibold text-slate-300 uppercase tracking-wider mb-2 ml-1">Full Name</label>
                 <div className="relative group">
@@ -257,6 +305,7 @@ export default function Register() {
               </p>
             </div>
           </form>
+          )}
         </div>
 
         {/* Right Side: Hero Section (55%) */}
@@ -272,19 +321,19 @@ export default function Register() {
             transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
           >
             <div className="absolute inset-0 bg-blue-500/20 blur-[60px] rounded-full scale-150 animate-pulse-slow" />
-            <img src="/src/assets/heart_3d.png" alt="3D Heart Model" className="relative z-20 w-64 h-64 object-contain drop-shadow-[0_20px_40px_rgba(0,0,0,0.5)]" />
+            <img src={heart3d} alt="3D Heart Model" className="relative z-20 w-64 h-64 object-contain drop-shadow-[0_20px_40px_rgba(0,0,0,0.5)]" />
           </motion.div>
 
           {/* Floating Assets */}
           <motion.img 
-            src="/src/assets/dna_3d.png" 
+            src={dna3d} 
             alt="DNA" 
             className="absolute top-[15%] left-[20%] w-20 h-20 object-contain z-20 drop-shadow-lg opacity-80"
             animate={{ y: [0, -10, 0], rotate: [0, 5, 0] }}
             transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
           />
           <motion.img 
-            src="/src/assets/capsule_3d.png" 
+            src={capsule3d} 
             alt="Capsule" 
             className="absolute bottom-[20%] right-[15%] w-16 h-16 object-contain z-20 drop-shadow-lg opacity-90"
             animate={{ y: [0, 15, 0], rotate: [0, -10, 0] }}

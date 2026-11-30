@@ -5,6 +5,9 @@ import { Mail, Lock, ArrowRight, AlertCircle, Eye, EyeOff, Activity, Brain } fro
 import { useAuth } from '../../hooks/useAuth';
 import Logo from '../../components/Logo';
 import { supabase } from '../../lib/supabase';
+import brain3d from '../../assets/brain_3d.png';
+import dna3d from '../../assets/dna_3d.png';
+import capsule3d from '../../assets/capsule_3d.png';
 
 export default function Login() {
   const navigate = useNavigate();
@@ -220,19 +223,19 @@ export default function Login() {
             transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
           >
             <div className="absolute inset-0 bg-blue-500/20 blur-[60px] rounded-full scale-150 animate-pulse-slow" />
-            <img src="/src/assets/brain_3d.png" alt="3D Brain Model" className="relative z-20 w-72 h-72 object-contain drop-shadow-[0_20px_40px_rgba(0,0,0,0.5)]" />
+            <img src={brain3d} alt="3D Brain Model" className="relative z-20 w-72 h-72 object-contain drop-shadow-[0_20px_40px_rgba(0,0,0,0.5)]" />
           </motion.div>
 
           {/* Floating Assets */}
           <motion.img 
-            src="/src/assets/dna_3d.png" 
+            src={dna3d} 
             alt="DNA" 
             className="absolute top-[15%] right-[20%] w-20 h-20 object-contain z-20 drop-shadow-lg opacity-80"
             animate={{ y: [0, 10, 0], rotate: [0, -5, 0] }}
             transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
           />
           <motion.img 
-            src="/src/assets/capsule_3d.png" 
+            src={capsule3d} 
             alt="Capsule" 
             className="absolute bottom-[20%] left-[15%] w-16 h-16 object-contain z-20 drop-shadow-lg opacity-90"
             animate={{ y: [0, -15, 0], rotate: [0, 10, 0] }}

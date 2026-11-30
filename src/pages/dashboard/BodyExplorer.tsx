@@ -73,13 +73,13 @@ const HOTSPOTS: Record<string, { id: string, name: string, position: [number, nu
   ],
   Muscular: [
     { id: 'neck', name: 'Neck', position: [0, 1.55, 0], image: '/images/muscles/neckmuscle.jpg', description: 'Supports the head and enables a wide range of motion.' },
-    { id: 'chest', name: 'Chest', position: [0, 1.22, 0.12], image: '/images/muscles/Chest (Pectoralis).jpg', description: 'Pectoral muscles responsible for movement of the shoulder joint.' },
-    { id: 'abdominal', name: 'Abdominals', position: [0, 0.92, 0.14], image: '/images/muscles/Abdominal Muscles.jpg', description: 'Core muscles that support the trunk.' },
+    { id: 'chest', name: 'Chest', position: [0, 1.22, 0.12], image: '/images/muscles/chest.jpg', description: 'Pectoral muscles responsible for movement of the shoulder joint.' },
+    { id: 'abdominal', name: 'Abdominals', position: [0, 0.92, 0.14], image: '/images/muscles/abdominal.jpg', description: 'Core muscles that support the trunk.' },
     { id: 'biceps', name: 'Biceps', position: [0.38, 1.08, 0.08], image: '/images/muscles/biceps.jpg', description: 'Front muscle of the upper arm used for flexion.' },
-    { id: 'forearm', name: 'Forearm', position: [0.58, 0.88, 0.06], image: '/images/muscles/Forearm Muscles.jpg', description: 'Controls movement of the wrist and fingers.' },
+    { id: 'forearm', name: 'Forearm', position: [0.58, 0.88, 0.06], image: '/images/muscles/forearm.jpg', description: 'Controls movement of the wrist and fingers.' },
     { id: 'pelvisHip', name: 'Pelvis / Hip', position: [0, 0.54, 0.12], image: null, description: 'Hip flexors and lower core stabilizing the pelvis.' },
-    { id: 'quadriceps', name: 'Quadriceps', position: [0.18, 0.22, 0.1], image: '/images/muscles/Quadriceps.jpg', description: 'Group of four muscles on the front of the thigh.' },
-    { id: 'calves', name: 'Calves', position: [0.18, -0.36, 0.08], image: '/images/muscles/Calf Muscles.jpg', description: 'Muscles at the back of the lower leg.' }
+    { id: 'quadriceps', name: 'Quadriceps', position: [0.18, 0.22, 0.1], image: '/images/muscles/quadriceps.jpg', description: 'Group of four muscles on the front of the thigh.' },
+    { id: 'calves', name: 'Calves', position: [0.18, -0.36, 0.08], image: '/images/muscles/calf.jpg', description: 'Muscles at the back of the lower leg.' }
   ]
 };
 
